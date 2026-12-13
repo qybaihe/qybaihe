@@ -1,11 +1,23 @@
+from datetime import date
 import json
 import os
 import re
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SVG_PATH = os.path.join(ROOT, "assets", "banner.svg")
+SVG_PATH = os.path.join(ROOT, "assets", "header.svg")
 README_PATH = os.path.join(ROOT, "README.md")
+TARGET_PATHS = (SVG_PATH, README_PATH)
+
+STAT_PATTERN = re.compile(r"(<!--stat:([a-z0-9_]+)-->).*?(<!--/stat:\2-->)", re.S)
+
+REPO_STAT_KEYS = {
+    "bla": "bla_stars",
+    "mu": "mu_stars",
+    "botark": "botark_stars",
+    "codex-ppt": "codex_ppt_stars",
+    "SYSU-Anything": "sysu_stars",
+}
 
 
 def fetch_json(url, headers=None):
@@ -40,82 +52,70 @@ def format_compact(n):
     return str(n)
 
 
-def replace_tag(text, key, new_val):
-    pattern = rf"(<!--stat:{re.escape(key)}-->).*?(<!--/stat:{re.escape(key)}-->)"
-    return re.sub(pattern, rf"\g<1>{new_val}\g<2>", text, flags=re.S)
+def fetch_npm_label(package="bla-agents", start="2026-10-25"):
+    end = date.today().isoformat()
+    data = fetch_json(f"https://api.npmjs.org/downloads/range/{start}:{end}/{package}")
+    total_dl = sum(d["downloads"] for d in data.get("downloads", []))
+    return format_compact(total_dl) if total_dl > 0 else None
 
 
-def main():
+def replace_stat_markers(text, stats, seen_keys):
+    def _sub(match):
+        open_tag, key, close_tag = match.groups()
+        if key not in stats or stats[key] is None:
+            return match.group(0)
+        seen_keys.add(key)
+        return f"{open_tag}{stats[key]}{close_tag}"
+
+    return STAT_PATTERN.sub(_sub, text)
+
+
+def collect_stats():
     repos = fetch_all_own_repos("qybaihe")
-    total_stars = sum(r["stargazers_count"] for r in repos)
-    total_forks = sum(r["forks_count"] for r in repos)
-    total_repos = len(repos)
-
     by_name = {r["name"]: r for r in repos}
-    bla_stars = by_name.get("bla", {}).get("stargazers_count", 0)
-    mu_stars = by_name.get("mu", {}).get("stargazers_count", 0)
-    botark_stars = by_name.get("botark", {}).get("stargazers_count", 0)
-    codex_ppt_stars = by_name.get("codex-ppt", {}).get("stargazers_count", 0)
-    sysu_stars = by_name.get("SYSU-Anything", {}).get("stargazers_count", 0)
 
-    npm_label = None
+    stats = {
+        "total_stars": f"{sum(r['stargazers_count'] for r in repos):,}",
+        "total_forks": f"{sum(r['forks_count'] for r in repos):,}",
+        "total_repos": str(len(repos)),
+    }
+
+    for repo_name, stat_key in REPO_STAT_KEYS.items():
+        stars = by_name.get(repo_name, {}).get("stargazers_count", 0)
+        if stars:
+            stats[stat_key] = f"{stars:,}"
+
     try:
-        npm_data = fetch_json("https://api.npmjs.org/downloads/range/2026-10-25:2030-12-31/bla-agents")
-        total_dl = sum(d["downloads"] for d in npm_data.get("downloads", []))
-        if total_dl > 0:
-            npm_label = format_compact(total_dl)
+        npm_label = fetch_npm_label()
+        if npm_label:
+            stats["npm_dl"] = npm_label
     except Exception as exc:
         print(f"Skipping npm update due to fetch error: {exc}")
 
-    svg = open(SVG_PATH, "r", encoding="utf-8").read()
-    svg = replace_tag(svg, "total_stars", f"{total_stars:,}")
-    svg = replace_tag(svg, "total_forks", f"{total_forks:,}")
-    svg = replace_tag(svg, "total_repos", str(total_repos))
-    if bla_stars:
-        svg = replace_tag(svg, "bla_stars", f"{bla_stars:,}")
-    if mu_stars:
-        svg = replace_tag(svg, "mu_stars", f"{mu_stars:,}")
-    if npm_label:
-        svg = replace_tag(svg, "npm_dl", npm_label)
-    open(SVG_PATH, "w", encoding="utf-8").write(svg)
+    return stats
 
-    readme = open(README_PATH, "r", encoding="utf-8").read()
-    if bla_stars:
-        readme = re.sub(
-            r"(\*\*\[BLA — Blind LLM Agents\]\(https://github\.com/qybaihe/bla\)\*\* \(`)[^`]+( ★`)",
-            rf"\g<1>{bla_stars:,}\g<2>",
-            readme,
-        )
-    if mu_stars:
-        readme = re.sub(
-            r"(\*\*\[mu \(μ\) — Judgment Kernel Harness\]\(https://github\.com/qybaihe/mu\)\*\* \(`)[^`]+( ★`)",
-            rf"\g<1>{mu_stars:,}\g<2>",
-            readme,
-        )
-    if botark_stars:
-        readme = re.sub(
-            r"(\*\*\[BotArk — Native Multi-Agent Workspace\]\(https://github\.com/qybaihe/botark\)\*\* \(`)[^`]+( ★`)",
-            rf"\g<1>{botark_stars:,}\g<2>",
-            readme,
-        )
-    if codex_ppt_stars:
-        readme = re.sub(
-            r"(\*\*\[codex-ppt\]\(https://github\.com/qybaihe/codex-ppt\)\*\* \| `)[^`]+( ★`)",
-            rf"\g<1>{codex_ppt_stars:,}\g<2>",
-            readme,
-        )
-    if sysu_stars:
-        readme = re.sub(
-            r"(\*\*\[SYSU-Anything\]\(https://github\.com/qybaihe/SYSU-Anything\)\*\* \| `)[^`]+( ★`)",
-            rf"\g<1>{sysu_stars:,}\g<2>",
-            readme,
-        )
-    open(README_PATH, "w", encoding="utf-8").write(readme)
 
-    print(
-        f"Updated stats: total={total_stars} ({total_forks} forks, {total_repos} repos), "
-        f"bla={bla_stars}, mu={mu_stars}, botark={botark_stars}, npm={npm_label}"
-    )
+def main():
+    stats = collect_stats()
+    seen_keys = set()
+
+    for path in TARGET_PATHS:
+        with open(path, "r", encoding="utf-8") as f:
+            original = f.read()
+        updated = replace_stat_markers(original, stats, seen_keys)
+        if updated != original:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(updated)
+            print(f"Updated {os.path.relpath(path, ROOT)}")
+        else:
+            print(f"Unchanged {os.path.relpath(path, ROOT)}")
+
+    missing = sorted(set(stats) - seen_keys)
+    if missing:
+        print(f"Warning: no <!--stat:...--> markers found for: {', '.join(missing)}")
+
+    summary = ", ".join(f"{key}={stats[key]}" for key in sorted(stats))
+    print(f"Telemetry refreshed: {summary}")
 
 
 if __name__ == "__main__":
