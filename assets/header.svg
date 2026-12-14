@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" role="img" aria-labelledby="title description">
-  <title id="title">Timo Zhang · 张少谦 (@qybaihe) — Kimi Work Harness at Moonshot AI</title>
-  <desc id="description">Agent runtimes, judgment kernels, and adversarial defense. GitHub: <!--stat:total_forks-->1,180<!--/stat:total_forks--> forks across <!--stat:total_repos-->58<!--/stat:total_repos--> repositories.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="240" role="img" aria-labelledby="title description">
+  <title id="title">Timo Zhang / 张少谦 (@qybaihe) — Kimi Work Harness at Moonshot AI</title>
+  <desc id="description">Agent runtimes, judgment kernels, and adversarial defense. GitHub: <!--stat:total_forks-->1,190<!--/stat:total_forks--> forks across <!--stat:total_repos-->58<!--/stat:total_repos--> repositories.</desc>
   <style>
-    svg {
+    :root {
       --paper: #faf9f6;
       --ink: #181a1f;
       --accent: #003e74;
@@ -10,7 +10,7 @@
       --rule: #d8d8d4;
     }
     @media (prefers-color-scheme: dark) {
-      svg {
+      :root {
         --paper: #131518;
         --ink: #ebeae5;
         --accent: #7ba8e6;
@@ -21,40 +21,87 @@
     text {
       fill: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 16px;
     }
-    .eyebrow, .label, .value {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    .name {
+      font-family: "Iowan Old Style", Georgia, "Times New Roman", serif;
+      font-size: min(7.65vw, 65px);
+      letter-spacing: -.035em;
+      word-spacing: .04em;
+    }
+    .slash { font-size: .54em; fill: var(--accent); }
+    .chinese {
+      font-family: "Songti SC", STSong, "Noto Serif CJK SC", serif;
+      font-size: .47em;
+      letter-spacing: .08em;
+    }
+    .work { font-size: 21px; fill: var(--accent); font-weight: 600; }
+    .company { fill: var(--ink); font-weight: 400; }
+    .focus { font-size: 18px; }
+    .byline, .stats { font-size: 14px; fill: var(--muted); }
+    .stats { text-anchor: end; transform: translateX(100%); }
+    .count {
+      fill: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 600;
     }
-    .eyebrow { font-size: 15px; letter-spacing: 1.8px; }
-    .thesis { font-size: 19px; }
-    .label { fill: var(--muted); font-size: 13px; letter-spacing: 1.2px; }
-    .value { font-size: 26px; font-variant-numeric: tabular-nums; }
-    .accent { fill: var(--accent); }
+    .short { display: none; }
+    @media (max-width: 865px) {
+      .byline, .stats { font-size: 13px; }
+      .long { display: none; }
+      .short { display: inline; }
+      .focus { font-size: 16px; }
+    }
+    @media (max-width: 710px) {
+      .name { font-size: min(7.65vw, 45px); transform: translateY(-20px); }
+      .work { font-size: 18px; transform: translateY(-21px); }
+      .focus { font-size: min(4.45vw, 16px); transform: translateY(-23px); }
+      .byline { transform: translateY(-30px); }
+      .stats { text-anchor: start; transform: none; }
+    }
+    @media (max-width: 420px) {
+      .work { font-size: min(4.95vw, 18px); }
+      .byline, .stats { font-size: min(3.6vw, 13px); }
+      .detail { display: none; }
+    }
   </style>
 
-  <rect width="1000" height="250" fill="var(--paper)" />
-  <text class="eyebrow" x="16" y="33">TIMO ZHANG · 张少谦</text>
-  <text class="eyebrow accent" x="984" y="33" text-anchor="end">@QYBAIHE</text>
+  <radialGradient id="paper" cx="50%" cy="50%" r="50%">
+    <stop stop-color="var(--paper)" />
+    <stop offset="1" stop-color="var(--paper)" stop-opacity="0" />
+  </radialGradient>
+  <rect width="100%" height="100%" fill="url(#paper)" />
+  <svg width="100%" height="100%" viewBox="0 0 900 240" preserveAspectRatio="xMaxYMin meet" fill="none" stroke="var(--accent)">
+    <g stroke-width="1.1">
+      <path d="M548 100H580C634 100 630 34 688 34S748 72 784 72C819 72 824 100 860 100H893" />
+      <path d="M580 100C625 100 641 109 685 109S739 72 784 72" />
+      <path d="M688 34C726 34 740 132 786 132S825 100 860 100" />
+      <path d="M685 109C732 109 744 132 786 132" />
+      <path d="M678 161C731 161 748 132 786 132" />
+    </g>
+    <g class="detail" stroke-width=".8" stroke-opacity=".45">
+      <path d="M580 100C632 100 632 45 688 34M580 100C625 100 645 34 688 34" />
+      <path d="M580 100C627 100 634 149 678 161M580 100C632 100 640 140 678 161" />
+      <path d="M678 161C725 161 734 72 784 72M678 161C743 161 739 72 784 72" />
+      <path d="M784 72C818 72 840 100 860 100M786 132C834 132 838 100 860 100" />
+    </g>
+    <path d="M580 100C627 100 617 161 678 161C735 161 745 72 784 72C828 72 824 100 860 100" stroke-width="2.1" />
+    <g fill="var(--paper)" stroke-width="1.5">
+      <circle cx="688" cy="34" r="3.7" />
+      <circle cx="685" cy="109" r="3.7" />
+      <circle cx="786" cy="132" r="3.7" />
+    </g>
+    <g fill="var(--accent)">
+      <circle cx="580" cy="100" r="4.2" />
+      <circle cx="678" cy="161" r="4.2" />
+      <circle cx="784" cy="72" r="4.2" />
+      <circle cx="860" cy="100" r="4.2" />
+    </g>
+  </svg>
 
-  <text class="thesis" x="16" y="80"><tspan font-weight="600">Building the systems around AI agents</tspan> — harness runtimes, judgment kernels, and adversarial defense.</text>
-
-  <text x="16" y="122"><tspan class="label accent">NOW</tspan><tspan dx="12">Moonshot AI (Kimi) · Kimi Work Harness</tspan></text>
-  <text x="410" y="122"><tspan class="label">PREV</tspan><tspan dx="12">ByteDance · CapCut AI R&amp;D</tspan></text>
-  <text x="984" y="122" text-anchor="end"><tspan class="label">EDU</tspan><tspan dx="12">SYSU SE '28</tspan></text>
-
-  <path d="M16 151.5H984" stroke="var(--rule)" />
-  <path d="M16 151.5H64" stroke="var(--accent)" />
-
-  <text class="value accent" x="16" y="196"><!--stat:total_stars-->9,770<!--/stat:total_stars--></text>
-  <text class="label" x="16" y="222">TOTAL STARS</text>
-  <text class="value" x="213" y="196"><!--stat:bla_stars-->8,768<!--/stat:bla_stars--></text>
-  <text class="label" x="213" y="222">BLA ★</text>
-  <text class="value" x="410" y="196"><!--stat:mu_stars-->628<!--/stat:mu_stars--></text>
-  <text class="label" x="410" y="222">MU ★</text>
-  <text class="value" x="607" y="196"><!--stat:botark_stars-->243<!--/stat:botark_stars--></text>
-  <text class="label" x="607" y="222">BOTARK ★</text>
-  <text class="value" x="804" y="196"><!--stat:npm_dl-->71.9K+<!--/stat:npm_dl--></text>
-  <text class="label" x="804" y="222">NPM DL</text>
+  <text class="name" x="1" y="68">Timo Zhang<tspan class="slash" dx=".55em">/</tspan><tspan class="chinese" dx=".5em">张少谦</tspan></text>
+  <text class="work" x="1" y="113">Kimi Work Harness<tspan class="company"> · Moonshot AI</tspan></text>
+  <text class="focus" x="1" y="146">I build AI agent runtimes, judgment kernels,<tspan x="1" dy="1.42em">and defenses against reverse engineering.</tspan></text>
+  <text class="byline" x="1" y="212">Formerly at ByteDance · CapCut AI R&amp;D / SYSU <tspan class="long">Software Engineering</tspan><tspan class="short">SE</tspan> ’28</text>
+  <text class="stats" y="212"><tspan class="count"><!--stat:total_stars-->9,805<!--/stat:total_stars--></tspan> GitHub stars　·　<tspan class="count"><!--stat:npm_dl-->71.9K+<!--/stat:npm_dl--></tspan> npm downloads</text>
+  <line x2="100%" y1="239.5" y2="239.5" stroke="var(--rule)" />
 </svg>
