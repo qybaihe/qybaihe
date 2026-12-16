@@ -13,18 +13,18 @@
 ### <sup><samp>01</samp></sup> [BLA](https://github.com/qybaihe/bla)
 
 Counters reverse-engineering agents across **19+&nbsp;formats** with deterministic parser exhaustion and MCP state weaving.\
-<sub>★ <!--stat:bla_stars-->8,869<!--/stat:bla_stars-->  ·  #5 globally on GitHub Trending  ·  [bla.tools ↗](https://bla.tools)</sub>
+<sub>★ <!--stat:bla_stars-->8,898<!--/stat:bla_stars-->  ·  #5 globally on GitHub Trending  ·  [bla.tools ↗](https://bla.tools)</sub>
 
 ### <sup><samp>02</samp></sup> [mu (μ)](https://github.com/qybaihe/mu)
 
 **+9.5 percentage points** on Terminal-Bench 2.1 (58.7% → 68.2%).\
 A ~0.3s judge (Jev or 4B Nemotron) handles 40 kinds of non-code decisions.\
-<sub>★ <!--stat:mu_stars-->629<!--/stat:mu_stars-->  ·  EvoTavern champion  ·  [usemu.dev ↗](https://usemu.dev)</sub>
+<sub>★ <!--stat:mu_stars-->630<!--/stat:mu_stars-->  ·  EvoTavern champion  ·  [usemu.dev ↗](https://usemu.dev)</sub>
 
 ### <sup><samp>03</samp></sup> [BotArk](https://github.com/qybaihe/botark)
 
 Personal agents **hand off tasks by <samp>@mention</samp>** in a local-first workspace with shared MCP tools.\
-<sub>★ <!--stat:botark_stars-->249<!--/stat:botark_stars-->  ·  macOS &amp; Windows  ·  [Project site ↗](https://qybaihe.github.io/botark/)</sub>
+<sub>★ <!--stat:botark_stars-->250<!--/stat:botark_stars-->  ·  macOS &amp; Windows  ·  [Project site ↗](https://qybaihe.github.io/botark/)</sub>
 
 #### 20 hackathons · 17 awards · 5 championships
 
