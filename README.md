@@ -13,7 +13,7 @@
 ### <sup><samp>01</samp></sup> [BLA](https://github.com/qybaihe/bla)
 
 Counters reverse-engineering agents across **19+&nbsp;formats** with deterministic parser exhaustion and MCP state weaving.\
-<sub>★ <!--stat:bla_stars-->8,987<!--/stat:bla_stars-->  ·  #5 globally on GitHub Trending  ·  [bla.tools ↗](https://bla.tools)</sub>
+<sub>★ <!--stat:bla_stars-->8,997<!--/stat:bla_stars-->  ·  #5 globally on GitHub Trending  ·  [bla.tools ↗](https://bla.tools)</sub>
 
 ### <sup><samp>02</samp></sup> [mu (μ)](https://github.com/qybaihe/mu)
 
@@ -24,7 +24,7 @@ A ~0.3s judge (Jev or 4B Nemotron) handles 40 kinds of non-code decisions.\
 ### <sup><samp>03</samp></sup> [BotArk](https://github.com/qybaihe/botark)
 
 Personal agents **hand off tasks by <samp>@mention</samp>** in a local-first workspace with shared MCP tools.\
-<sub>★ <!--stat:botark_stars-->277<!--/stat:botark_stars-->  ·  macOS &amp; Windows  ·  [Project site ↗](https://qybaihe.github.io/botark/)</sub>
+<sub>★ <!--stat:botark_stars-->322<!--/stat:botark_stars-->  ·  macOS &amp; Windows  ·  [Project site ↗](https://qybaihe.github.io/botark/)</sub>
 
 #### 20 hackathons · 17 awards · 5 championships
 
