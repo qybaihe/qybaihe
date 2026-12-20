@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="240" role="img" aria-labelledby="title description">
   <title id="title">Timo Zhang / 张少谦 (@qybaihe) — Kimi Work Harness at Moonshot AI</title>
-  <desc id="description">Agent runtimes, judgment kernels, and adversarial defense. GitHub: <!--stat:total_forks-->1,234<!--/stat:total_forks--> forks across <!--stat:total_repos-->59<!--/stat:total_repos--> repositories.</desc>
+  <desc id="description">Agent runtimes, judgment kernels, and adversarial defense. GitHub: <!--stat:total_forks-->1,236<!--/stat:total_forks--> forks across <!--stat:total_repos-->59<!--/stat:total_repos--> repositories.</desc>
   <style>
     :root {
       --paper: #faf9f6;
@@ -102,6 +102,6 @@
   <text class="work" x="1" y="113">Kimi Work Harness<tspan class="company"> · Moonshot AI</tspan></text>
   <text class="focus" x="1" y="146">I build AI agent runtimes, judgment kernels,<tspan x="1" dy="1.42em">and defenses against reverse engineering.</tspan></text>
   <text class="byline" x="1" y="212">Formerly at ByteDance · CapCut AI R&amp;D / SYSU <tspan class="long">Software Engineering</tspan><tspan class="short">SE</tspan> ’28</text>
-  <text class="stats" y="212"><tspan class="count"><!--stat:total_stars-->10,146<!--/stat:total_stars--></tspan> GitHub stars　·　<tspan class="count"><!--stat:npm_dl-->84.6K+<!--/stat:npm_dl--></tspan> npm downloads</text>
+  <text class="stats" y="212"><tspan class="count"><!--stat:total_stars-->10,164<!--/stat:total_stars--></tspan> GitHub stars　·　<tspan class="count"><!--stat:npm_dl-->84.6K+<!--/stat:npm_dl--></tspan> npm downloads</text>
   <line x2="100%" y1="239.5" y2="239.5" stroke="var(--rule)" />
 </svg>
