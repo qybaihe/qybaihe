@@ -15,6 +15,7 @@ REPO_STAT_KEYS = {
     "bla": "bla_stars",
     "mu": "mu_stars",
     "botark": "botark_stars",
+    "skyphone": "skyphone_stars",
     "codex-ppt": "codex_ppt_stars",
     "SYSU-Anything": "sysu_stars",
 }
