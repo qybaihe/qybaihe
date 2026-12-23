@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="192" role="img" aria-labelledby="title description">
   <title id="title">Timo Zhang / 张少谦 (@qybaihe) — Harness Team at Moonshot AI</title>
-  <desc id="description">Harness Team at Moonshot AI. Formerly at ByteDance · CapCut AI R&amp;D; SYSU Software Engineering ’28. GitHub: <!--stat:total_forks-->1,394<!--/stat:total_forks--> forks across <!--stat:total_repos-->60<!--/stat:total_repos--> repositories.</desc>
+  <desc id="description">Harness Team at Moonshot AI. Formerly at ByteDance · CapCut AI R&amp;D; SYSU Software Engineering ’28. GitHub: <!--stat:total_forks-->1,410<!--/stat:total_forks--> forks across <!--stat:total_repos-->60<!--/stat:total_repos--> repositories.</desc>
   <style>
     :root {
       --paper: #faf9f6;
@@ -98,6 +98,6 @@
   <text class="name" x="1" y="64">Timo Zhang<tspan class="slash" dx=".55em">/</tspan><tspan class="chinese" dx=".5em">张少谦</tspan></text>
   <text class="work" x="1" y="108">Harness Team<tspan class="company"> · Moonshot AI</tspan></text>
   <text class="byline" x="1" y="164">Formerly at ByteDance · CapCut AI R&amp;D / SYSU <tspan class="long">Software Engineering</tspan><tspan class="short">SE</tspan> ’28</text>
-  <text class="stats" y="164"><tspan class="count"><!--stat:total_stars-->11,156<!--/stat:total_stars--></tspan> GitHub stars　·　<tspan class="count"><!--stat:npm_dl-->89.6K+<!--/stat:npm_dl--></tspan> npm downloads</text>
+  <text class="stats" y="164"><tspan class="count"><!--stat:total_stars-->11,345<!--/stat:total_stars--></tspan> GitHub stars　·　<tspan class="count"><!--stat:npm_dl-->91.2K+<!--/stat:npm_dl--></tspan> npm downloads</text>
   <line x2="100%" y1="191.5" y2="191.5" stroke="var(--rule)" />
 </svg>
