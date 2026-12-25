@@ -30,7 +30,7 @@ A ~0.3s judge (Jev or 4B Nemotron) handles 40 kinds of non-code decisions.\
 ### <sup><samp>04</samp></sup> [BotArk](https://github.com/qybaihe/botark)
 
 Personal agents **hand off tasks by <samp>@mention</samp>** in a local-first workspace with shared MCP tools.\
-<sub>★ <!--stat:botark_stars-->440<!--/stat:botark_stars-->  ·  macOS &amp; Windows  ·  [Project site ↗](https://qybaihe.github.io/botark/)</sub>
+<sub>★ <!--stat:botark_stars-->440<!--/stat:botark_stars-->  ·  macOS · Windows · Linux  ·  [botark.space ↗](https://botark.space)</sub>
 
 #### 20 hackathons · 17 awards · 5 championships
 
