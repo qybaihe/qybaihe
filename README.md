@@ -14,12 +14,12 @@
 ### <sup><samp>01</samp></sup> [BLA](https://github.com/qybaihe/bla)
 
 Counters reverse-engineering agents across **19+&nbsp;formats** with deterministic parser exhaustion and MCP state weaving.\
-<sub>★ <!--stat:bla_stars-->9,385<!--/stat:bla_stars-->  ·  #5 globally on GitHub Trending  ·  [bla.tools ↗](https://bla.tools)</sub>
+<sub>★ <!--stat:bla_stars-->9,393<!--/stat:bla_stars-->  ·  #5 globally on GitHub Trending  ·  [bla.tools ↗](https://bla.tools)</sub>
 
 ### <sup><samp>02</samp></sup> [skyphone](https://github.com/qybaihe/skyphone)
 
 Streams phone screens over **zero-transcode WebRTC** (~2%&nbsp;CPU, 17–24&nbsp;fps) into ChatGPT Skydive for voice/text control.\
-<sub>★ <!--stat:skyphone_stars-->1,320<!--/stat:skyphone_stars-->  ·  Rust · Android &amp; iPhone · MCP  ·  [skyphone.dev ↗](https://skyphone.dev)</sub>
+<sub>★ <!--stat:skyphone_stars-->1,333<!--/stat:skyphone_stars-->  ·  Rust · Android &amp; iPhone · MCP  ·  [skyphone.dev ↗](https://skyphone.dev)</sub>
 
 ### <sup><samp>03</samp></sup> [mu (μ)](https://github.com/qybaihe/mu)
 
